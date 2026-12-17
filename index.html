@@ -395,6 +395,29 @@ h1, h2, h3 { margin: 0; text-wrap: balance; }
       <div class="projects">
         <article class="card wide">
           <div>
+            <div class="meta"><span class="tag">Kubernetes · CI/CD</span><span>2026</span></div>
+            <h3 style="margin: 14px 0 16px">An app that survives losing its pods</h3>
+            <p>I ran a small web app and its database on a Kubernetes cluster on my laptop, then tried to break it. I deleted pods, released a version that didn't exist and put it under heavy load. The app kept answering through the bad release, and it grew from 2 to 10 copies under load.</p>
+            <p style="margin-top: 14px">When I deleted every pod, including the database, new ones started and the visit count carried on from where it stopped.</p>
+            <ul class="stack" style="margin-top: 20px">
+              <li>Kubernetes</li><li>Docker</li><li>Postgres</li><li>Python</li><li>GitHub Actions</li>
+            </ul>
+            <a class="go" style="margin-top: 20px" href="https://github.com/thepm-cpu/cloud-city-kubernetes" target="_blank" rel="noopener">See the code
+              <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M4 2h8v8M12 2 2 12" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+          </div>
+          <div>
+            <ol class="flow" aria-label="What the automatic test does on every push">
+              <li><span class="n">1</span><div><b>I push code to GitHub</b><br><span>It builds the app and a fresh cluster</span></div></li>
+              <li><span class="n">2</span><div><b>The app gets 6 visits</b><br><span>Each one is saved in the database</span></div></li>
+              <li><span class="n">3</span><div><b>The database pod is deleted</b><br><span>Kubernetes starts a new one</span></div></li>
+              <li><span class="n">4</span><div><b>6 more visits arrive</b><br><span>The count must reach 12, or the test fails</span></div></li>
+            </ol>
+            <p class="flow-note">It runs on a practice cluster, not in the cloud.</p>
+          </div>
+        </article>
+
+        <article class="card wide">
+          <div>
             <div class="meta"><span class="tag">Python · Cloud</span><span>2026</span></div>
             <h3 style="margin: 14px 0 16px">Market data pipeline</h3>
             <p>I wanted to see how big traders were positioned in currency futures each week, without putting the numbers together by hand. So I built a Python pipeline that pulled the CFTC and CME data and made the tables for seven currencies. It ran on a schedule from September to November 2026, and the project is now finished.</p>
@@ -442,7 +465,6 @@ h1, h2, h3 { margin: 0; text-wrap: balance; }
           <li><b>AWS with Terraform and Ansible.</b> One push builds a network and a server on AWS, deploys a small API to it and starts Prometheus monitoring. <a href="https://github.com/thepm-cpu/cloud-city" target="_blank" rel="noopener" style="color: var(--gold)">See the code</a></li>
           <li><b>CI/CD.</b> A GitHub Actions pipeline that builds and deploys a Node.js app in Docker.</li>
           <li><b>Secure web setups.</b> Nginx, Caddy and Traefik in front of apps, with HTTPS, a firewall and Fail2Ban.</li>
-          <li><b>Kubernetes.</b> A small multi-node cluster on my laptop with kind and Minikube.</li>
         </ul>
         <a class="go" href="https://github.com/thepm-cpu" target="_blank" rel="noopener">More on my GitHub
           <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M4 2h8v8M12 2 2 12" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
