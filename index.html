@@ -397,14 +397,16 @@ h1, h2, h3 { margin: 0; text-wrap: balance; }
           <div>
             <div class="meta"><span class="tag">Python · Cloud</span><span>2026</span></div>
             <h3 style="margin: 14px 0 16px">Market data pipeline</h3>
-            <p>Every week I look at how big traders are positioned in currency futures. I wrote a Python pipeline that pulls the CFTC and CME data and builds those tables for seven currencies, so I don't have to put them together by hand.</p>
-            <p style="margin-top: 14px">Then I wrote the setup to run it in the cloud, so it doesn't need my laptop to be on. It can run on a schedule, send the new tables to my phone on Telegram, and tell me when something breaks.</p>
+            <p>I wanted to see how big traders were positioned in currency futures each week, without putting the numbers together by hand. So I built a Python pipeline that pulled the CFTC and CME data and made the tables for seven currencies. It ran on a schedule from September to November 2026, and the project is now finished.</p>
+            <p style="margin-top: 14px">I also wrote and tested a cloud version, so it wouldn't need my laptop to be on. I finished the project before putting that part live. The steps here show how it was designed to work.</p>
             <ul class="stack" style="margin-top: 20px">
               <li>Python</li><li>Docker</li><li>Terraform</li><li>AWS</li><li>GitHub Actions</li><li>Telegram bot</li>
             </ul>
+            <a class="go" style="margin-top: 20px" href="https://github.com/thepm-cpu/cot-pipeline" target="_blank" rel="noopener">See the pipeline code
+              <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M4 2h8v8M12 2 2 12" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
           </div>
           <div>
-            <ol class="flow" aria-label="How the cloud setup works">
+            <ol class="flow" aria-label="How the cloud version was designed to work">
               <li><span class="n">1</span><div><b>I push code to GitHub</b><br><span>Tests run, then a Docker image is built</span></div></li>
               <li><span class="n">2</span><div><b>The image goes to AWS</b><br><span>Stored in ECR, rolled out to an EC2 server</span></div></li>
               <li><span class="n">3</span><div><b>The server runs the job</b><br><span>At 11:15, 12:30 and 23:30, Lagos time</span></div></li>
