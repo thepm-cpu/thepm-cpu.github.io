@@ -418,6 +418,29 @@ h1, h2, h3 { margin: 0; text-wrap: balance; }
 
         <article class="card wide">
           <div>
+            <div class="meta"><span class="tag">AWS · ECS</span><span>2025</span></div>
+            <h3 style="margin: 14px 0 16px">A Node.js app on AWS ECS</h3>
+            <p>I put a small Node.js API in Docker and ran it on an ECS cluster with Fargate, behind a load balancer. GitHub Actions builds a new image and rolls it out every time I push code.</p>
+            <p style="margin-top: 14px">The app was healthy, but its health check kept failing. The check used curl, and the image didn't have it. I removed that check and let the load balancer test the app instead.</p>
+            <ul class="stack" style="margin-top: 20px">
+              <li>AWS</li><li>ECS Fargate</li><li>ECR</li><li>CloudWatch</li><li>Docker</li><li>Node.js</li><li>GitHub Actions</li>
+            </ul>
+            <a class="go" style="margin-top: 20px" href="https://github.com/thepm-cpu/my-ecs-app" target="_blank" rel="noopener">See the code
+              <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M4 2h8v8M12 2 2 12" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+          </div>
+          <div>
+            <ol class="flow" aria-label="How a code change reaches the app">
+              <li><span class="n">1</span><div><b>I push code to GitHub</b><br><span>GitHub Actions builds a Docker image</span></div></li>
+              <li><span class="n">2</span><div><b>The image goes to ECR</b><br><span>Tagged with the exact version of the code</span></div></li>
+              <li><span class="n">3</span><div><b>ECS starts the new containers</b><br><span>It waits until the service is stable</span></div></li>
+              <li><span class="n">4</span><div><b>The load balancer sends visitors</b><br><span>Only to containers that pass the health check</span></div></li>
+            </ol>
+            <p class="flow-note">Deployed on AWS in September 2025. I don't leave it running, to avoid charges. Screenshots are on GitHub.</p>
+          </div>
+        </article>
+
+        <article class="card wide">
+          <div>
             <div class="meta"><span class="tag">Python · Cloud</span><span>2026</span></div>
             <h3 style="margin: 14px 0 16px">Market data pipeline</h3>
             <p>I wanted to see how big traders were positioned in currency futures each week, without putting the numbers together by hand. So I built a Python pipeline that pulled the CFTC and CME data and made the tables for seven currencies. It ran on a schedule from September to November 2026, and the project is now finished.</p>
@@ -562,7 +585,7 @@ h1, h2, h3 { margin: 0; text-wrap: balance; }
         <h2 class="title" id="skills-h">What I work with</h2>
       </div>
       <div class="skills-grid">
-        <div class="skill"><h3>Cloud &amp; Linux</h3><ul class="stack"><li>AWS</li><li>EC2</li><li>VPC</li><li>IAM</li><li>S3</li><li>SSM</li><li>DigitalOcean</li><li>Hetzner</li><li>Linux servers</li></ul></div>
+        <div class="skill"><h3>Cloud &amp; Linux</h3><ul class="stack"><li>AWS</li><li>ECS</li><li>ECR</li><li>EC2</li><li>VPC</li><li>IAM</li><li>S3</li><li>SSM</li><li>DigitalOcean</li><li>Hetzner</li><li>Linux servers</li></ul></div>
         <div class="skill"><h3>Containers &amp; CI/CD</h3><ul class="stack"><li>Docker</li><li>Docker Compose</li><li>Kubernetes (kind, Minikube)</li><li>GitHub Actions</li><li>Jenkins (basic)</li></ul></div>
         <div class="skill"><h3>Infrastructure as code</h3><ul class="stack"><li>Terraform</li><li>Ansible</li><li>CloudFormation</li></ul></div>
         <div class="skill"><h3>Monitoring &amp; security</h3><ul class="stack"><li>Prometheus</li><li>Grafana</li><li>Netdata</li><li>ELK Stack</li><li>UFW</li><li>Fail2Ban</li><li>SSH hardening</li><li>Nginx</li><li>Let's Encrypt</li></ul></div>
